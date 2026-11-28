@@ -46,7 +46,74 @@
 
     <p id="result"></p>
 
+    <!-- Cart Quantity Section -->
+
+    <p>Cart Quantity</p>
+
+    <button 
+      onclick="console.log(`Cart Quantity:  + ${cartQuantity}`)">
+      Show Quantity
+    </button>
+    <button onclick="
+      updateQuantity(1);
+    ">
+    Add to Cart
+    </button>
+    <button onclick="
+      updateQuantity(2);
+    ">
+      +2
+    </button>
+    <button onclick="
+      updateQuantity(3);
+    ">
+      +3
+    </button>
+    <button onclick="
+      cartQuantity = 0;
+      console.log(`Cart Quantity: ${cartQuantity}`);
+    ">
+      Reset Cart
+    </button>
+
+    <button onclick="
+      if (cartQuantity <= 0){
+        alert('The cart is empty');
+        console.log(`Cart Quantity:  + ${cartQuantity}`);
+        cartQuantity = 0;
+      } else {updateQuantity(-1);}
+    ">
+      Remove from Cart
+    </button>
+
+    <button onclick="
+    if (cartQuantity <= 0 || cartQuantity - 2 < 0){
+        alert('The cart is empty');
+        console.log(`Cart Quantity:  ${cartQuantity}`);
+        cartQuantity = 0;
+      } else {updateQuantity(-2);}
+    ">
+      -2
+    </button>
+    <button onclick="
+    if (cartQuantity <= 0 || cartQuantity - 3 < 0){
+        alert('The cart is empty');
+        console.log(`Cart Quantity:  ${cartQuantity}`);
+        cartQuantity = 0;
+      } else {
+        updateQuantity(-3);
+      }
+    ">
+      -3
+    </button>
+    
     <script>
+      let cartQuantity = 0;
+      function updateQuantity(value) {
+        cartQuantity += value;
+        console.log(`Cart Quantity:  + ${cartQuantity}`);
+      }
+
       function updateCalculation(value) {
         calculation += value;
         updateResult();
